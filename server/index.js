@@ -49,15 +49,20 @@ function requireLogin(req, res, next) {
   next(); 
 } 
 
-// sessions: remembers who is logged in, via a signed cookie 
-app.set('trust proxy', 1);                   // trust Render's HTTPS proxy, so Express knows the request was secure 
-app.use(session({ 
-secret: process.env.SESSION_SECRET,        // signs the session cookie so it can't be forged 
-resave: false,                             // don't re-save an unchanged session 
-saveUninitialized: false,                  // don't create a session until there's something to store 
-cookie: { secure: IS_PRODUCTION, sameSite: 'lax' },   // secure: HTTPS-only cookie (live only); IS_PRODUCTION from Step 4 
-})); 
-  
+// sessions: remembers who is logged in, via a signed cookie
+app.set('trust proxy', 1);
+
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: IS_PRODUCTION,
+    httpOnly: true,
+    sameSite: 'lax'
+  }
+}));
+
 // ===== 3. ROUTES (all go here, ABOVE app.listen) ===== 
 // LOGIN: find the user, compare the password to the stored hash 
 app.post('/api/login', async (req, res) => { 

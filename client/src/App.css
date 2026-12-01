@@ -1,184 +1,199 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #f1f5f9;
+  color: #172033;
 }
 
-#center {
+#root {
+  min-height: 100vh;
+}
+
+/* Main layout */
+main {
+  max-width: 1150px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 45px 25px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+}
+
+/* Authentication headings */
+main > h2 {
+  display: none;
+}
+
+/* Two form cards */
+main:has(> form) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  align-items: start;
   gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+main:has(> form)::before {
+  content: "DocChat";
+  grid-column: 1 / -1;
+  color: #1d4ed8;
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
+/* Form cards */
+main form {
   width: 100%;
+  padding: 30px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+/* Inputs */
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 16px;
+  border: 1px solid #dbe3ef;
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+}
+
+input:focus, textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Buttons */
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* Logged-in application */
+main:has(> p) {
+  display: block;
+  max-width: 950px;
+  padding: 35px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  main:has(> form) {
+    grid-template-columns: 1fr;
+    padding: 25px 18px;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  main form {
+    padding: 22px;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+}
+
+/* Form titles */
+main form:first-of-type::before {
+  content: "Create an Account";
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #172033;
+  margin-bottom: 22px;
+}
+
+main form:last-of-type::before {
+  content: "Welcome Back";
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #172033;
+  margin-bottom: 22px;
+}
+
+/* Animated gradient background */
+body {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.25), transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.22), transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.12), transparent 45%),
+    #eef2ff;
+  background-attachment: fixed;
+}
+
+/* Soft blurred background lights */
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+#root::before,
+#root::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.45;
+  z-index: -1;
+  pointer-events: none;
+  animation: floatGlow 10s ease-in-out infinite alternate;
+}
+
+#root::before {
+  background: #60a5fa;
+  top: 5%;
+  left: 5%;
+}
+
+#root::after {
+  background: #a78bfa;
+  right: 5%;
+  bottom: 5%;
+  animation-delay: -5s;
+}
+
+@keyframes floatGlow {
+  from {
+    transform: translate(0, 0);
   }
+  to {
+    transform: translate(45px, -35px);
+  }
+}
+
+/* Glass effect on form cards */
+main form {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 15px 40px rgba(30, 41, 59, 0.09);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+main form:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(37, 99, 235, 0.13);
 }

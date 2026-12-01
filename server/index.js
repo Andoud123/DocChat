@@ -42,7 +42,7 @@ async function generateWithRetry(request, maxRetries = 3) {
 // keep the uploaded file in memory (not on disk); cap size at 5 MB 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } 
 }); 
-  
+
 // middleware: block anyone who is not logged in 
 function requireLogin(req, res, next) { 
   if (!req.session.userId) return res.status(401).json({ error: 'Please log in' }); 
@@ -50,10 +50,12 @@ function requireLogin(req, res, next) {
 } 
 
 // sessions: remembers who is logged in, via a signed cookie 
+app.set('trust proxy', 1);                   // trust Render's HTTPS proxy, so Express knows the request was secure 
 app.use(session({ 
-  secret: process.env.SESSION_SECRET || 'dev-only-secret', 
-  resave: false, 
-  saveUninitialized: false, 
+secret: process.env.SESSION_SECRET,        // signs the session cookie so it can't be forged 
+resave: false,                             // don't re-save an unchanged session 
+saveUninitialized: false,                  // don't create a session until there's something to store 
+cookie: { secure: IS_PRODUCTION, sameSite: 'lax' },   // secure: HTTPS-only cookie (live only); IS_PRODUCTION from Step 4 
 })); 
   
 // ===== 3. ROUTES (all go here, ABOVE app.listen) ===== 

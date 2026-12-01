@@ -1,4 +1,4 @@
-
+import './App.css';
 import { useState, useEffect } from 'react';
 import LoginForm from './components/LoginForm';
 import RegisterForm from './components/RegisterForm';
